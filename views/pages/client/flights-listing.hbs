@@ -150,7 +150,7 @@ body {
   <div class="row">
 
     <!-- FILTER -->
-    {{!-- <div class="col-lg-4">
+    <div class="col-lg-4">
       <div class="filter-box">
         <h4>🎯 Bộ lọc</h4>
         <hr>
@@ -162,10 +162,10 @@ body {
         {{/each}}
         <button class="btn btn-outline-primary btn-filter mt-3">Lọc chuyến bay</button>
       </div>
-    </div> --}}
+    </div>
 
     <!-- FLIGHT LIST -->
-    <div class="col-lg-12">
+    <div class="col-lg-8">
       {{#each flights}}
       <form action="./select-flight/booking-seat" method="post">
         <button type="submit" class="border-0 bg-transparent w-100 text-start">

@@ -10,7 +10,7 @@ class PaymentController {
 
         const partnerCode = "MOMO";
         const accessKey = "F8BBA842ECF85";
-        const secretKey = "K951B6PE1waDMi640xX08PD3vg6EkVlz";
+        const secretKey = process.env.PAYMENT_SECRET_KEY;
 
         const requestId = partnerCode + Date.now();
         const orderId = requestId;

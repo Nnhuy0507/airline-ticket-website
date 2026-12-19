@@ -31,7 +31,7 @@ const customHelpers = require('./util/customHelpers');
 app.use(cors());
 
 app.use(session({
-    secret: 'mysecretkey',
+    secret: process.env.SESSION_SECRET,
     resave: false,        
     saveUninitialized: false,
     cookie: {
@@ -80,7 +80,8 @@ io.on('connection', (socket) => {
             });
             io.to(userId).emit('receive_message', savedMsg);
 
-           
+            // --- LOGIC GEMINI MỚI ---
+            // Nếu khách gửi thêm tin nhắn mới, hủy Timer cũ (nếu có) và đặt Timer mới
             if (geminiTimeouts[userId]) {
                 clearTimeout(geminiTimeouts[userId]);
             }
@@ -144,7 +145,6 @@ app.engine('hbs', hbs({
     },
     helpers: {
         ...customHelpers.helpers,
-        
         // Helper so sánh bằng (==)
         eq: function (a, b) {
             return a == b;

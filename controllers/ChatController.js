@@ -13,6 +13,7 @@ class ChatController {
         }
     }
     // Lưu tin nhắn
+    // controllers/ChatController.js
     async saveMessage(userId, sender, content, fileUrl = null, fileType = null) {
         try {
             const newMessage = new Message({

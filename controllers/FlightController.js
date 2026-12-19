@@ -80,33 +80,6 @@ class FlightController {
         const user = await req.user;
         res.render('pages/client/flight-booking-detail', {flightData: flightData, seatNo: seat, user: mongooseToObject(user)});
     }
-
-//     async getFlightsBySearch(req, res, next) {
-//     try {
-//         // Lấy dữ liệu từ cả 2 nguồn để đảm bảo không mất thông tin khi lọc
-//         const searchData = { ...req.body, ...req.query };
-        
-//         const airportDeparture = await airportService.getAirportById(searchData.departure_airport_id);
-//         const airportArrival = await airportService.getAirportById(searchData.arrival_airport_id);
-        
-//         // FlightService sẽ xử lý logic lọc theo airlineIds trong query
-//         const flights = await flightServices.getFlightsBySearch(req, res, next);
-
-//         // ... logic gán airlineInfo giữ nguyên ...
-
-//         res.render('pages/client/flights-listing', {
-//             formData: searchData, // Để giữ lại các giá trị đã nhập trên form
-//             flights: flights,
-//             airlines: await airlineService.getAllAirlines(req,res,next),
-//             selectedAirlines: searchData.airlineIds || [], // Truyền mảng ID đã chọn để checkbox giữ trạng thái 'checked'
-//             user: mongooseToObject(await req.user)
-//         });
-//     } catch (error) {
-//         console.error(error);
-//         next(error);
-//     }
-// }
-
 }
 
 module.exports = new FlightController;

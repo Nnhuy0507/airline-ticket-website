@@ -46,6 +46,15 @@ class Authentication {
       res.redirect("/register");
     }
   }
+  
+  // checkAuthenticated(req, res, next){
+  //     if (req.isAuthenticated()) {
+  //         next();
+  //       }
+  //     else{
+  //       res.redirect("/login")
+  //     }
+
   // }
 checkNotAuthenticated(req, res, next) {
     if (req.isAuthenticated()) {
@@ -55,6 +64,13 @@ checkNotAuthenticated(req, res, next) {
     }
     next();
 }
+
+  // checkNotAuthenticated(req, res, next) {
+  //   if (req.isAuthenticated()) {
+  //     req.user = req.user
+  //   } 
+  //   next();
+  // }
 
   logout(req, res, next) {
     req.logOut(function (err) {

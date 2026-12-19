@@ -17,7 +17,8 @@ class AirportService {
       
           return mongooseToObject(airportDatas);
         } catch (error) {
-         
+          // console.error(`Error fetching airport by ID: ${error.message}`);
+          // throw error; // Rethrow the error or handle it based on your application's needs
         }
       };
 }
